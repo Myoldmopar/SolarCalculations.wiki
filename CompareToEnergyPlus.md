@@ -33,5 +33,18 @@ Here is the comparison for the Summer day:
 
 Note that I left daylight savings time OFF because in EnergyPlus, design days do not have daylight savings time enabled (at least not by default).
 
+### Case 2: Solar Incidence Angle
 
+EnergyPlus is capable of reporting the cosine of the solar angle of incidence on a particular surface.  For this case, we will add that variable to the east and west facing surfaces of the shoebox model.  The resulting comparison is here:
 
+![](CompareToEPlus_IncidenceAngleSummer.png)
+
+Note that the trend is a good match, but the curves _are_ slightly off.  Initially, I tried re-enabling daylight savings time, thinking it was possibly treated different from the other angles, and that shifted the curves such that they were off by a similar amount, but in the opposite direction.  The data is basically off by 30 minutes, instead of a full hour, which got me thinking this had to do with how EnergyPlus interpolates within the hour.
+
+I went back and re-ran the library, calling it at the 30-minute mark instead of the top of the hour.  Here is the result:
+
+![](CompareToEPlus_IncidenceAngleSummer2.png)
+
+This looks so much better.  The only real deviation is that EnergyPlus reports a positive value at the 5th hour shown.  This is because EnergyPlus is actually calculating this value at each time step (15 minutes), and then averaging to report the hourly value.  The library just samples once, in this case at the 30 minute mark of the hour.  So this is showing a difference because the sun must be slightly up at the :45 mark of the hour, so EnergyPlus shows a positive value.  This could be remedied by calling the library on a 15-minute interval.
+
+I will not be going back and re-creating the plots to account for this 30-minute and reporting variation.  This essentially validates the solar calculation library.
