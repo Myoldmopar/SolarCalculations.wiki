@@ -19,9 +19,16 @@ This demonstrates the ability to calculate the current solar angle for a Golden,
 
 Because of daylight savings time, the hour angle goes to zero at a clock time of 13 hours, or 1pm.  On a non-DST day, the hour angle would go to zero closer to a clock time of noon.
 
-### Solar altitude angle
+### Solar Altitude Angle
 
 The solar altitude angle is calculated for each hour of the day for December 21 (shortest day of the year), and June 21 (longest day of the year).  The results are shown here:
 
 ![](DemoSolarAngles1.png)
 
+### Solar Azimuth Angle
+
+The solar azimuth angle is calculated for each hour of the day for June 21 for Golden, Colorado.  The azimuth angle is measured **positive clockwise from North**, so that East is 90 degrees, and West is 270 degrees.
+
+![](DemoSolarAnglesSolarAzimuth.png)
+
+Note that when the sun is down, the function reports an azimuth of zero.  At sunrise, the sun is east, slightly north.  This is validated using the NOAA [solar position calculator](http://www.esrl.noaa.gov/gmd/grad/solcalc/azel.html).
