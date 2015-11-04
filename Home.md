@@ -1,1 +1,7 @@
-Welcome to the SolarCalculations wiki!
+SolarCalculations Wiki
+======================
+
+This wiki will provide demonstrations of the SolarCalculations library and how it can be embedded within other tools.  The source for the demos are in the demos/ subdirectory of the main repo.
+
+Demonstrations:
+ - [Solar angles throughout the day](DemoSolarAngles.md)
