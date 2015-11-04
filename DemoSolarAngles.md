@@ -31,4 +31,12 @@ The solar azimuth angle is calculated for each hour of the day for June 21 for G
 
 ![](DemoSolarAnglesSolarAzimuth.png)
 
-Note that when the sun is down, the function reports an azimuth of zero.  At sunrise, the sun is east, slightly north.  This is validated using the NOAA [solar position calculator](http://www.esrl.noaa.gov/gmd/grad/solcalc/azel.html).
+Note that when the sun is down, the function reports an azimuth of `None` so that the irrelevant hours are not reported on the plot to reduce confusion.  At sunrise, the sun is east, slightly north.  This is validated using the NOAA [solar position calculator](http://www.esrl.noaa.gov/gmd/grad/solcalc/azel.html).
+
+### Wall Azimuth Angle
+
+The wall azimuth angle is calculated for each hour of the day for June 21 for Golden, Colorado for east, south, and west facing surfaces.  The wall azimuth angle is essentially the horizontal difference between the solar azimuth and the surface normal vector.
+
+![](DemoSolarAnglesWallAzimuths.png)
+
+Note that when the sun is down, _or_ if the sun is _behind_ the surface, the function reports an azimuth of `None` so that the irrelevant hours are not reported on the plot to reduce confusion.  The sun first comes in front of the east facing wall, then the south facing, then the west facing.  And because of the declination of the sun, the south facing surface does not receive direct solar in the early morning or later afternoon.

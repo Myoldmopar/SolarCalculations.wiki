@@ -5,3 +5,4 @@ This wiki will provide demonstrations of the SolarCalculations library and how i
 
 Demonstrations:
  - [Solar angle testing](DemoSolarAngles)
+ - [Comparison with EnergyPlus](CompareToEnergyPlus)
