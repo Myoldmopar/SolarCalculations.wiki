@@ -11,6 +11,14 @@ This demonstrates the ability to calculate the local civil and solar time for a 
 
 The clock time is, as expected, equal to the hour of the day in the time stamp.  However, because Daylight Savings Time is on, the civil time is actually one hour lower.  The solar time is offset from the local civil time by a value of the equation of time.  For this day, the value of EOT is only about 1 minute, so civil and solar time are almost equal.  This is why the civil time is shown as a heavier line.
 
+### Solar Hour Angle
+
+This demonstrates the ability to calculate the current solar angle for a Golden, Colorado, for a summer day.
+
+![](DemoSolarAnglesHour.png)
+
+Because of daylight savings time, the hour angle goes to zero at a clock time of 13 hours, or 1pm.  On a non-DST day, the hour angle would go to zero closer to a clock time of noon.
+
 ### Solar altitude angle
 
 The solar altitude angle is calculated for each hour of the day for December 21 (shortest day of the year), and June 21 (longest day of the year).  The results are shown here:
