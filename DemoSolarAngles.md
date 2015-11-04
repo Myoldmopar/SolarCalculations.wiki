@@ -40,3 +40,11 @@ The wall azimuth angle is calculated for each hour of the day for June 21 for Go
 ![](DemoSolarAnglesWallAzimuths.png)
 
 Note that when the sun is down, _or_ if the sun is _behind_ the surface, the function reports an azimuth of `None` so that the irrelevant hours are not reported on the plot to reduce confusion.  The sun first comes in front of the east facing wall, then the south facing, then the west facing.  And because of the declination of the sun, the south facing surface does not receive direct solar in the early morning or later afternoon.
+
+### Wall Solar Incidence Angle
+
+The solar incidence angle is calculated for each hour of the day for June 21 in Golden, Colorado, for an east facing surface.  The solar incidence angle is essentially the trigonometric combination of the altitude and azimuth angles.
+
+![](DemoSolarAnglesSolarIncidence.png)
+
+For clarification and verification, the azimuth and altitude angles are plotted alongside the incidence angle.  The azimuth and incidence angles are only shown when the sun is up and facing the surface.
