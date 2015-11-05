@@ -25,13 +25,13 @@ Here is the comparison for the Winter day:
 
 ![](CompareToEPlus_SolarAngles_Winter.png)
 
-Note that I had to negate the hour angle for the comparison because EnergyPlus uses the convention of positive hour angle in the morning and negative in the afternoon.  Overall the results match up very closely.
+Note that I had to negate the hour angle for the comparison because EnergyPlus uses the convention of positive hour angle in the morning and negative in the afternoon.  Overall the results match up perfectly.
 
 Here is the comparison for the Summer day:
 
 ![](CompareToEPlus_SolarAngles_Summer.png)
 
-Note that I left daylight savings time OFF because in EnergyPlus, design days do not have daylight savings time enabled (at least not by default).
+Note that I left daylight savings time OFF because in EnergyPlus, design days do not have daylight savings time enabled (at least not by default).  Again, the results line up wonderfully.
 
 ### Case 2: Solar Incidence Angle
 
@@ -39,12 +39,8 @@ EnergyPlus is capable of reporting the cosine of the solar angle of incidence on
 
 ![](CompareToEPlus_IncidenceAngleSummer.png)
 
-Note that the trend is a good match, but the curves _are_ slightly off.  Initially, I tried re-enabling daylight savings time, thinking it was possibly treated different from the other angles, and that shifted the curves such that they were off by a similar amount, but in the opposite direction.  The data is basically off by 30 minutes, instead of a full hour, which got me thinking this had to do with how EnergyPlus interpolates within the hour.
+The results are a great match.  The only real deviation is that EnergyPlus reports a positive value at the 5th hour shown.  This is because EnergyPlus is actually calculating this value at each time step (15 minutes), and then averaging to report the hourly value.  The library just samples once, in this case at the 30 minute mark of the hour.  So this is showing a difference because the sun must be slightly up at the :45 mark of the hour, so EnergyPlus shows a positive value.  This could be remedied by calling the library on a 15-minute interval.
 
-I went back and re-ran the library, calling it at the 30-minute mark instead of the top of the hour.  Here is the result:
+On that same note, during initial comparison, I found a deviation of approximately 30 minutes between the library results and EnergyPlus.  Investigation revealed this was because of how EnergyPlus was sampling over the entirety of the hour and averaging, while my original library calls were at the top of each hour.  Once the sampling was changed to the 30 minute mark of the hour, the results got much better.
 
-![](CompareToEPlus_IncidenceAngleSummer2.png)
-
-This looks so much better.  The only real deviation is that EnergyPlus reports a positive value at the 5th hour shown.  This is because EnergyPlus is actually calculating this value at each time step (15 minutes), and then averaging to report the hourly value.  The library just samples once, in this case at the 30 minute mark of the hour.  So this is showing a difference because the sun must be slightly up at the :45 mark of the hour, so EnergyPlus shows a positive value.  This could be remedied by calling the library on a 15-minute interval.
-
-I will not be going back and re-creating the plots to account for this 30-minute and reporting variation.  This essentially validates the solar calculation library.
+**This essentially validates the current capabilities of this solar calculation library.**
